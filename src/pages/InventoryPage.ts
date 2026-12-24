@@ -28,4 +28,22 @@ export class InventoryPage extends BasePage {
     async sortProducts(option: string): Promise<void> {
         await this.sortDropdown.selectOption(option);
     }
+
+    async addProductToCart(productName: string): Promise<void> {
+    const product = this.page.locator('.inventory_item')
+        .filter({ hasText: productName });
+
+    await product.getByRole('button', { name: 'Add to cart' }).click();
+}
+
+async removeProductFromCart(productName: string): Promise<void> {
+    const product = this.page.locator('.inventory_item')
+        .filter({ hasText: productName });
+
+    await product.getByRole('button', { name: 'Remove' }).click();
+}
+
+async getCartCount(): Promise<string | null> {
+    return await this.cartIcon.locator('.shopping_cart_badge').textContent();
+}
 }
